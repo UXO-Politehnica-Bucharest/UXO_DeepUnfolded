@@ -1,0 +1,55 @@
+seed: 42
+run_name: unfolded_shape_paper
+device: cuda
+output_dir: outputs
+
+preprocess:
+  isotropy_threshold: 1.2
+  profile_bins: 64
+  percentile_low: 5.0
+  percentile_high: 95.0
+  min_occupancy: 10
+  validity_alpha: 0.2
+  consensus_beta: 0.5
+  savgol_window: 7
+  savgol_polyorder: 3
+  inflection_gamma: 0.01
+  eps: 1.0e-6
+  morphology_closing_radius: 3
+
+augmentation:
+  truncation_min_frac: 0.05
+  truncation_max_frac: 0.25
+  morphology_kernels: [3, 5, 7]
+  boundary_noise_sigma: 0.02
+
+data:
+  manifests_root: .
+  field_train_manifest: data/ctx_train.csv
+  field_val_manifest: data/ctx_val.csv
+  field_test_manifest: data/ctx_test.csv
+  reference_manifest: data/catuxo_reference.csv
+  num_workers: 0
+  synthetic:
+    enabled: false
+
+model:
+  profile_bins: 64
+  fourier_k: 8
+  embedding_dim: 75
+  unfold_steps: 5
+  hidden_dims: [128, 64, 32]
+  spectral_bound: 0.95
+
+training:
+  epochs: 5
+  batch_size: 256
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  huber_delta: 0.02
+  lambda_consistency: 0.1
+  early_stopping_patience: 3
+  grad_clip_norm: 5.0
+
+evaluation:
+  topk: [1, 3, 5]
